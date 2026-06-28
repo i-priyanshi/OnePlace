@@ -1,0 +1,10 @@
+{
+  "name": "oneplace",
+  "version": "1.0.0",
+  "description": "OnePlace Video Streaming Platform Monorepo Root",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "npx --yes concurrently \"npm:dev:backend\" \"npm:dev:frontend\""
+  }
+}
