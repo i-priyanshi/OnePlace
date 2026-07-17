@@ -1,8 +1,11 @@
 import { Response } from 'express';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import dotenv from 'dotenv';
 import { query } from '../db';
 import { AuthenticatedRequest } from '../middleware/auth';
+
+dotenv.config();
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback-secret-key-12345';
 

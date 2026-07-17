@@ -4,6 +4,9 @@ import multer from 'multer';
 import dotenv from 'dotenv';
 import path from 'path';
 
+// Load environment variables immediately before other internal modules are imported
+dotenv.config();
+
 import { authenticateToken, requireAdmin } from './middleware/auth';
 import {
   register,
@@ -24,10 +27,8 @@ import {
   streamEpisodeFile
 } from './controllers/episode.controller';
 
-dotenv.config();
-
 const app = express();
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 5500;
 
 // Enable CORS
 app.use(cors({

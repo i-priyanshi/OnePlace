@@ -84,6 +84,19 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
 
   if (!response.ok) {
     const errData = await response.json().catch(() => ({}));
+    
+    // Automatically log out if the token is invalid or expired,
+    // except for authentication routes (login/register) to prevent overriding credentials error feedback.
+    if ((response.status === 401 || response.status === 403) && !endpoint.startsWith('/auth/')) {
+      clearAuth();
+      if (typeof window !== 'undefined') {
+        window.location.href = '/login';
+        // Return a promise that never resolves to prevent throwing an error
+        // and triggering a Next.js Developer Error overlay while the page redirects.
+        return new Promise(() => {});
+      }
+    }
+    
     throw new Error(errData.error || `HTTP error! Status: ${response.status}`);
   }
 
